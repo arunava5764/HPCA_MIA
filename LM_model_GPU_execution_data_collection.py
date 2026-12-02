@@ -14,6 +14,10 @@ is saved per run:
 
 Usage (no command-line arguments; edit the configuration block below):
     python3 LM_model_GPU_execution_data_collection.py
+
+Note: KERNEL_NAME can be different depending on the size of the LM model, such as "64x64" 
+or "64x128", or in the latest generation of GPU with an updated version of PyTorch you can
+see "Flash Kernel".
 """
 
 import json
