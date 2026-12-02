@@ -87,7 +87,7 @@ for i in range(2):
 
 ---
 
-## 🔬 Part 2 (Optional): Collect New GPU Traces for a Small Analysis
+## 🔬 Part 2 (Optional): Collect New GPU Traces for a Small Analysis (Run time 6 to 8 Hours minimum)
 
 This part lets you collect a fresh, small set of attention-kernel traces on your own GPU and run the attack notebook on them. With the default settings (30 member + 30 non-member samples, 3 profiled runs each), it produces **90 traces per class**, which is exactly the size of the target-trace set the notebooks expect (`report0_1` … `report0_90` and `report1_1` … `report1_90`).
 
