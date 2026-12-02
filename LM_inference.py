@@ -25,7 +25,7 @@ MODEL_INPUT_KEYS = ("input_ids", "attention_mask")
 
 
 def parse_args():
-    parser = argparse.ArgumentParser(description="Pythia text generation on a tokenized input")
+    parser = argparse.ArgumentParser(description="LM text generation on a tokenized input")
     parser.add_argument("input_json", type=str,
                         help="JSON file holding one tokenized sample")
     parser.add_argument("--model_path", type=str,
