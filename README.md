@@ -69,7 +69,7 @@ for i in range(2):
      1. load the shadow model traces.
      2. Train the Membership Inference (MI) classifier.
      3. Evaluate the classifier on the target model traces.
-     4. Output accuracy metrics, including the 100% classification accuracy reported in Table 4 (first row).
+     4. Output accuracy metrics, including the attack success rate (ASR) or Test Accuracy on Target model data, AUC, F1 Score and TPR @ 0.1 FPR.
 ---
 
 ## 📑 Expected Output
