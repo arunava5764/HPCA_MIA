@@ -87,6 +87,23 @@ for i in range(2):
 
 ---
 
+## 📑 Expected Output
+
+After running all cells successfully, the notebook will generate:
+
+1. Plots showing training and validation curves for the classifier
+2. A confusion matrix and related accuracy metrics
+3. Final Membership Inference accuracy matching the results reported in the paper
+
+## 🎯 Supported Claims (per the Paper)
+
+This artifact supports and validates the following claims:
+1. GPU attention-kernel performance counters leak sufficient information to enable Membership Inference attacks.
+2. Leakage characteristics differ between training and non-training samples.
+3. On NVIDIA Ampere GPUs, this leakage enables near-perfect MI attacks against LM-Base models.
+
+---
+
 ## 🔬 Part 2 (Optional): Collect New GPU Traces for a Small Analysis (Run time 6 to 8 Hours minimum)
 
 This part lets you collect a fresh, small set of attention-kernel traces on your own GPU and run the attack notebook on them. With the default settings (30 member + 30 non-member samples, 3 profiled runs each), it produces **90 traces per class**, which is exactly the size of the target-trace set the notebooks expect (`report0_1` … `report0_90` and `report1_1` … `report1_90`).
@@ -191,18 +208,3 @@ This gives `mem_csv_new_target/report0_1.csv` … `report1_90.csv`, in the same 
 - **`ModuleNotFoundError` when using `sudo`**: `sudo` switched to a different Python. Use the `sudo -E env "PATH=$PATH" …` form above.
 
 ---
-
-## 📑 Expected Output
-
-After running all cells successfully, the notebook will generate:
-
-1. Plots showing training and validation curves for the classifier
-2. A confusion matrix and related accuracy metrics
-3. Final Membership Inference accuracy matching the results reported in the paper
-
-## 🎯 Supported Claims (per the Paper)
-
-This artifact supports and validates the following claims:
-1. GPU attention-kernel performance counters leak sufficient information to enable Membership Inference attacks.
-2. Leakage characteristics differ between training and non-training samples.
-3. On NVIDIA Ampere GPUs, this leakage enables near-perfect MI attacks against LM-Base models.
