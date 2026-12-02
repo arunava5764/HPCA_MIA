@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Run text generation with a fine-tuned Pythia model on one tokenized input.
+Run text generation with a fine-tuned LM model on one tokenized input.
 
 The input is a JSON file holding one tokenized sample (it must contain
 "input_ids" and may contain "attention_mask"), as written by
