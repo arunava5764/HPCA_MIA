@@ -64,7 +64,7 @@ Only for collecting *new* traces (not required for running the provided ones):
 for i in range(2):
     temp1=[]
     for j in range(1,301):
-        path='mem_csv_opt_350m_agnews/report'+str(i)+'_'+str(j)+'.csv' //Shadow Model Traces
+        path='mem_csv_pythia_70m_agnews/report'+str(i)+'_'+str(j)+'.csv' //Shadow Model Traces
         data=pd.read_csv(path)
         temp1.append(data)
     llm_shadow_data.append(temp1)
@@ -72,7 +72,7 @@ for i in range(2):
 for i in range(2):
     temp1=[]
     for j in range(1,91):
-        path='mem_csv_opt_350m_agnews_test/report'+str(i)+'_'+str(j)+'.csv' //Target Model Traces
+        path='mem_csv_pythia_70m_agnews_test/report'+str(i)+'_'+str(j)+'.csv' //Target Model Traces
         data=pd.read_csv(path)
         temp1.append(data)
     llm_target_data.append(temp1)
