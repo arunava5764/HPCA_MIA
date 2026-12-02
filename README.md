@@ -110,7 +110,7 @@ The collection script takes **no command-line arguments**. Open `LM_model_GPU_ex
 | `REPEATS` | Profiled runs per sample | `3` |
 | `MAX_NEW_TOKENS`, `TEMPERATURE`, `TOP_P`, `REPETITION_PENALTY` | Generation settings passed to `LM_inference.py` | `6`, `0.2`, `0.95`, `1.5` |
 | `SEED` | Set an integer for reproducible sampling | `None` |
-| `KERNEL_NAME` | Attention kernel profiled by `ncu -k` | `fmha_cutlassF_f32_aligned_64x64_rf_sm80` |
+| `KERNEL_NAME` | Attention kernel profiled by `ncu -k` | `fmha_cutlassF_f32_aligned_64x64_rf_sm80` . In older PyTorch versions (>2.4.1 and <=2.8.1) we generally see FMHA but above 2.8.1 `flash_forward_kernel` is invocked|
 | `NCU_SET` | Nsight Compute metric set | `full` |
 | `INPUT_JSON` | Temporary file holding the current sample | `input_data.json` |
 | `GPU_INDEX` | GPU whose power and temperature are printed at start | `0` |
@@ -175,7 +175,7 @@ This gives `mem_csv_new_target/report0_1.csv` … `report1_90.csv`, in the same 
    ```python
    path='mem_csv_new_target/report'+str(i)+'_'+str(j)+'.csv'   # Target Model Traces (newly collected)
    ```
-3. If your `KERNEL_NAME` differs from `fmha_cutlassF_f32_aligned_64x64_rf_sm80`, update the `kernel_name` list in the notebook's Section 3 to the full kernel name shown in the CSV's `Kernel Name` column.
+3. If your `KERNEL_NAME` differs from `fmha_cutlassF_f32_aligned_64x64_rf_sm80`, update the `kernel_name` list in the notebook's Section 3 to the full kernel name shown in the CSV's `Kernel Name` column. In case if the kernel name differs like `flash_forward_kernel`, then you need to collect the full set of traces for the shadow model as well. 
 4. Select Kernel → Restart & Run All. The classifier is trained on the shadow traces and evaluated on your traces.
 
 **Notes for a meaningful comparison:**
