@@ -16,7 +16,7 @@ The artifact has two parts:
 
 ---
 
-## 📦 Repository Contents
+## Repository Contents
 
 - **`LLM_MIA_<Model>_<Dataset>.ipynb`** — one notebook per model/dataset pair (e.g. `LLM_MIA_Pythia_70M_WikiText.ipynb`). Each notebook:
   - Loads shadow model traces
@@ -30,7 +30,7 @@ The artifact has two parts:
 
 ---
 
-## 📂 Dataset Download
+## Dataset Download
 
 Both the shadow model traces and target model traces used in the paper can be downloaded from Zenodo:
 
@@ -54,7 +54,7 @@ Only for collecting *new* traces (not required for running the provided ones):
 
 ---
 
-## ▶️ Part 1: Reproduce the Results from the Provided Traces
+## Part 1: Reproduce the Results from the Provided Traces
 
 1. **Download & extract** the trace dataset from Zenodo.
 2. Open the notebook:  Set the Dataset Path. Inside the notebook, locate the following placeholder in the 2nd code block:
@@ -87,7 +87,7 @@ for i in range(2):
 
 ---
 
-## 📑 Expected Output
+## Expected Output
 
 After running all cells successfully, the notebook will generate:
 
@@ -95,7 +95,7 @@ After running all cells successfully, the notebook will generate:
 2. A confusion matrix and related accuracy metrics
 3. Final Membership Inference accuracy matching the results reported in the paper
 
-## 🎯 Supported Claims (per the Paper)
+## Supported Claims (per the Paper)
 
 This artifact supports and validates the following claims:
 1. GPU attention-kernel performance counters leak sufficient information to enable Membership Inference attacks.
@@ -104,7 +104,7 @@ This artifact supports and validates the following claims:
 
 ---
 
-## 🔬 Part 2 (Optional): Collect New GPU Traces for a Small Analysis (Run time 6 to 8 Hours minimum)
+## Part 2 (Optional): Collect New GPU Traces for a Small Analysis (Run time 6 to 8 Hours minimum)
 
 This part lets you collect a fresh, small set of attention-kernel traces on your own GPU and run the attack notebook on them. With the default settings (30 member + 30 non-member samples, 3 profiled runs each), it produces **90 traces per class**, which is exactly the size of the target-trace set the notebooks expect (`report0_1` … `report0_90` and `report1_1` … `report1_90`).
 
