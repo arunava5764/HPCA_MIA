@@ -96,6 +96,7 @@ This part lets you collect a fresh, small set of attention-kernel traces on your
 - **A fine-tuned LM directory**, saved with Hugging Face `save_pretrained` (it must contain the model's config, weights and tokenizer files).
 - **The tokenized dataset used to fine-tune it**, saved with `datasets.save_to_disk`. It must have a `train` split (members) and a `test` split (non-members), and each sample must contain `input_ids` (and optionally `attention_mask`).
 - **Permission to read GPU performance counters.** By default, NVIDIA restricts this to admin users. Either run the collection with `sudo`, or allow non-admin profiling as described in NVIDIA's [ERR_NVGPUCTRPERM guide](https://developer.nvidia.com/nvidia-development-tools-solutions-err_nvgpuctrperm-permission-issue-performance-counters).
+- **GPU Memory** You need atleast 24 GB of NVIDIA GPU memory to fine-tune the  model and also to collect the traces. 
 
 ### Step 1: Configure the collection script
 
