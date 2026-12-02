@@ -180,7 +180,7 @@ This gives `mem_csv_new_target/report0_1.csv` … `report1_90.csv`, in the same 
 4. Select Kernel → Restart & Run All. The classifier is trained on the shadow traces and evaluated on your traces.
 
 **Notes for a meaningful comparison:**
-- The provided shadow traces were collected on an NVIDIA Ampere GPU. The classifier transfers best when your traces come from the **same GPU architecture, model and dataset** as the shadow traces.
+- The provided shadow traces were collected on NVIDIA Ampere and Ada Lovelace GPU. The classifier transfers best when your traces come from the **same GPU architecture, model and dataset** as the shadow traces.
 - The notebooks expect **90 traces per class** for the target set. If you change `NUM_SAMPLES` or `REPEATS`, update the `range(1,91)` and `range(90)` loops in the notebook to `NUM_SAMPLES × REPEATS`.
 - To run the whole pipeline on your own hardware, you can also collect a shadow set with the same scripts (the notebooks expect 300 traces per class, e.g. `NUM_SAMPLES = 100`, `REPEATS = 3`, from a separately fine-tuned shadow model) and point the shadow-trace path to it.
 
