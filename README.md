@@ -47,21 +47,21 @@ After downloading, extract the ZIP files inside the same folder where all the no
 
 ```python
 ...........
-for i in range(1,101):
+for i in range(2):
     temp1=[]
-    for j in range(10):
-        path='./mem_csv_vit_base_gtsrb/report'+str(j)+'_'+str(i)+'.csv' //Shadow Model Traces
+    for j in range(1,301):
+        path='mem_csv_opt_350m_agnews/report'+str(i)+'_'+str(j)+'.csv' //Shadow Model Traces
         data=pd.read_csv(path)
         temp1.append(data)
-    vit_base_data.append(temp1)
+    llm_shadow_data.append(temp1)
 
-for i in range(1,31):
+for i in range(2):
     temp1=[]
-    for j in range(10):
-        path='./mem_csv_vit_base_gtsrb_test/report'+str(j)+'_'+str(i)+'.csv' //Target Model Traces
+    for j in range(1,91):
+        path='mem_csv_opt_350m_agnews_test/report'+str(i)+'_'+str(j)+'.csv' //Target Model Traces
         data=pd.read_csv(path)
         temp1.append(data)
-    vit_base_data_test.append(temp1)
+    llm_target_data.append(temp1)
 .............
 ```
 3. Replace it with the actual path where you extracted the dataset.
@@ -85,5 +85,5 @@ After running all cells successfully, the notebook will generate:
 This artifact supports and validates the following claims:
 1. GPU attention-kernel performance counters leak sufficient information to enable Membership Inference attacks.
 2. Leakage characteristics differ between training and non-training samples.
-3. On NVIDIA Ampere GPUs, this leakage enables near-perfect MI attacks against ViT-Base models.
+3. On NVIDIA Ampere GPUs, this leakage enables near-perfect MI attacks against LM-Base models.
 
