@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Collect Nsight Compute (ncu) traces of a fine-tuned Pythia model's attention
+Collect Nsight Compute (ncu) traces of a fine-tuned LM model's attention
 kernel for member (train) and non-member (test) samples.
 
 For every selected sample, the script writes the tokenized sample to a JSON
@@ -29,13 +29,13 @@ from datasets import load_from_disk
 # ============================================================================
 
 # Data
-DATASET_PATH = "./tokenized_wikitext"   # tokenized dataset saved with save_to_disk
+DATASET_PATH = "<Dataset Directory>"   # tokenized dataset saved with save_to_disk during model fine-tuning
 NUM_SAMPLES = 30                        # samples taken from each split
 REPEATS = 3                             # profiled runs per sample
 
 # Inference script and model
 INFERENCE_SCRIPT = "LM_inference.py"
-MODEL_PATH = "./pythia_70m_wikitext_10_epochs_target/final"
+MODEL_PATH = "<Fine-tuned LM model direcotry>"
 MAX_NEW_TOKENS = 6
 TEMPERATURE = 0.2
 TOP_P = 0.95
@@ -43,9 +43,9 @@ REPETITION_PENALTY = 1.5
 SEED = None                             # set an int for reproducible sampling
 
 # Profiling
-KERNEL_NAME = "fmha_cutlassF_f32_aligned_64x64_rf_sm80"  # ncu -k filter
+KERNEL_NAME = "fmha_cutlassF_f32_aligned_64x64_rf_sm80"  # ncu -k filter 
 NCU_SET = "full"                        # ncu --set
-OUTPUT_DIR = "./membership_data_pythia_70m_wikitext"
+OUTPUT_DIR = "<Path to Output Direcotry>"
 INPUT_JSON = "input_data.json"          # temporary file holding the current sample
 GPU_INDEX = 0                           # GPU used for the status printout
 
