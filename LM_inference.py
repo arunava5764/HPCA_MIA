@@ -10,7 +10,7 @@ can be profiled.
 
 Example:
     python3 LM_inference.py input_data.json \
-        --model_path ./pythia_70m_wikitext_10_epochs_target/final \
+        --model_path <your LM model directory> \
         --max_new_tokens 6
 """
 
@@ -29,7 +29,7 @@ def parse_args():
     parser.add_argument("input_json", type=str,
                         help="JSON file holding one tokenized sample")
     parser.add_argument("--model_path", type=str,
-                        default="./pythia_70m_wikitext_10_epochs_target/final",
+                        default="<your LM model directory>",
                         help="Directory of the fine-tuned model and tokenizer")
     parser.add_argument("--device", type=str, default="cuda",
                         help="Device to run on (default: cuda)")
