@@ -59,45 +59,6 @@ The record has one zip file per experiment folder:
 
 Each notebook reads its traces through **relative paths**, so the `mem_csv_*` trace folders must sit **directly inside the experiment folder of the notebook that uses them**. Then the notebooks run without any path changes.
 
-On Linux/macOS, run this from the repository root, with the three zip files downloaded to `<download_dir>`:
-
-```bash
-extract() {   # $1 = zip file, $2 = experiment folder
-    unzip -q "$1" -d "$2"
-    # If the zip unpacked into a wrapper folder (e.g. "Table 3 Datasets/"), move its contents up one level.
-    wrapper="$2/$(basename "$1" .zip)"
-    if [ -d "$wrapper" ]; then mv "$wrapper"/* "$2"/ && rmdir "$wrapper"; fi
-}
-extract "<download_dir>/Table 3 Datasets.zip"       "Table 3 Experiments"
-extract "<download_dir>/Table 7 Datasets.zip"       "Table 7 Experiments"
-extract "<download_dir>/Subsection V-B Datasets.zip" "Subsection V-B Experiment"
-```
-
-On Windows, open each zip and copy the `mem_csv_*` folders into the matching experiment folder.
-
-To check the placement, compare against this list of the trace folders each notebook reads:
-
-| Experiment folder | Notebook | Trace folders (shadow, target) |
-|---|---|---|
-| `Table 3 Experiments/` | `LLM_MIA_Pythia_70M_WikiText.ipynb` | `mem_csv_pythia_70m_wikitext`, `mem_csv_pythia_70m_wikitext_test` |
-| | `LLM_MIA_Pythia_70M_AGNews.ipynb` | `mem_csv_pythia_70m_agnews`, `mem_csv_pythia_70m_agnews_test` |
-| | `LLM_MIA_Pythia_70M_HackerNews.ipynb` | `mem_csv_pythia_70m_hn`, `mem_csv_pythia_70m_hn_test` |
-| | `LLM_MIA_Pythia_160M_WikiText.ipynb` | `mem_csv_pythia_160m_wikitext`, `mem_csv_pythia_160m_wikitext_test` |
-| | `LLM_MIA_Pythia_160M_AGNews.ipynb` | `mem_csv_pythia_160m_agnews`, `mem_csv_pythia_160m_agnews_test` |
-| | `LLM_MIA_Pythia_160M_HackerNews.ipynb` | `mem_csv_pythia_160m_hn`, `mem_csv_pythia_160m_hn_test_4` |
-| | `LLM_MIA_Pythia_410M_WikiText.ipynb` | `mem_csv_pythia_410m_wikitext`, `mem_csv_pythia_410m_wikitext_test` |
-| | `LLM_MIA_Pythia_410M_AGNews.ipynb` | `mem_csv_pythia_410M_agnews`, `mem_csv_pythia_410M_agnews_test` |
-| | `LLM_MIA_Pythia_410M_HackerNews.ipynb` | `mem_csv_pythia_410m_hn`, `mem_csv_pythia_410m_hn_test_2` |
-| | `LLM_MIA_Pythia_1B_WikiText.ipynb` | `mem_csv_pythia_1B_wikitext`, `mem_csv_pythia_1B_wikitext_test` |
-| | `LLM_MIA_Pythia_1B_AGNews.ipynb` | `mem_csv_pythia_1B_agnews`, `mem_csv_pythia_1B_agnews_test` |
-| | `LLM_MIA_Pythia_1.4B_WikiText.ipynb` | `mem_csv_pythia_1.4B_wikitext`, `mem_csv_pythia_1.4B_wikitext_test` |
-| | `LLM_MIA_Pythia_1.4B_AGNews.ipynb` | `mem_csv_pythia_1.4B_agnews`, `mem_csv_pythia_1.4B_agnews_test` |
-| | `LLM_MIA_OPT_350M_WikiText.ipynb` | `mem_csv_opt_350m_wikitext`, `mem_csv_opt_350m_wikitext_test` |
-| | `LLM_MIA_OPT_350M_AGNews.ipynb` | `mem_csv_opt_350m_agnews`, `mem_csv_opt_350m_agnews_test` |
-| `Table 7 Experiments/` | `LLM_MIA_Pythia_160M_WikiText_Mitigation.ipynb` | `mem_csv_pythia_160m_wikitext_mit2`, `mem_csv_pythia_160m_wikitext_mit_test2` |
-| | `LLM_MIA_Pythia_1B_WikiText_Mitigation.ipynb` | `mem_csv_pythia_1B_wikitext_mit2_2`, `mem_csv_pythia_1B_wikitext_mit2_test_4` |
-| `Subsection V-B Experiment/` | `LLM_MIA_Pythia_410M_WikiText_GC.ipynb` | `mem_csv_pythia_410m_wikitext_GC`, `mem_csv_pythia_410m_wikitext_test_GC2` |
-
 For example, after extraction the Pythia-70M WikiText experiment looks like this:
 
 ```
