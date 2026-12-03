@@ -7,7 +7,7 @@ This repository contains the artifact for the paper:
 
 This artifact provides a proof-of-concept implementation of our proposed GPU side-channel attack model. The included Jupyter Notebooks demonstrate how GPU attention-kernel performance counters can be used to perform Membership Inference attacks (MIA) against Language Models (LM).
 
-This repository reproduces the experimental results reported in **Table 3** and **Subsection V-B (Attack on Real Cloud Environment)** of the paper, showing that our attack identifies different LM models' training samples with competitive accuracy across different NVIDIA GPU architectures. We also provide the artifact for the **Proposed Mitigation** results given in **Table 7** of the paper, for our newly introduced **Hadamard Transformation-based** mitigation approach.
+This repository reproduces the experimental results reported in **Table 3** and **Subsection V-B (Attack on Real Cloud Environment)** of the paper, showing that our attack identifies different LM models' training samples with competitive accuracy across different NVIDIA GPU architectures. We also provide the artifact for the **Proposed Mitigation** results given in **Table 9** of the paper, for our newly introduced **Hadamard Transformation-based** mitigation approach.
 
 The artifact has two parts:
 
@@ -22,7 +22,7 @@ The artifact has two parts:
 HPCA_MIA/
 ├── Table 3 Experiments/          # MIA results of Table 3 (15 notebooks)
 │   └── LLM_MIA_<Model>_<Dataset>.ipynb
-├── Table 7 Experiments/          # Hadamard Transformation-based mitigation (Table 7)
+├── Table 9 Experiments/          # Hadamard Transformation-based mitigation (Table 9)
 │   └── LLM_MIA_<Model>_WikiText_Mitigation.ipynb
 ├── Subsection V-B Experiment/    # Attack in a real cloud environment (Subsection V-B)
 │   └── LLM_MIA_Pythia_410M_WikiText_GC.ipynb
@@ -36,7 +36,7 @@ HPCA_MIA/
   - Trains a Membership Inference classifier
   - Evaluates the attack on target model traces
   - Reproduces the corresponding results reported in the paper
-- **`LLM_MIA_<Model>_WikiText_Mitigation.ipynb`**: runs the same attack on traces collected with the Hadamard Transformation-based mitigation (Table 7).
+- **`LLM_MIA_<Model>_WikiText_Mitigation.ipynb`**: runs the same attack on traces collected with the Hadamard Transformation-based mitigation (Table ).
 - **`LM_inference.py`**: runs text generation with a fine-tuned LM on one tokenized sample. The collection script launches it under Nsight Compute.
 - **`LM_model_GPU_execution_data_collection.py`**: collects Nsight Compute traces of the attention kernel for member (train) and non-member (test) samples.
 - Utility code and processing logic (embedded in the notebooks)
@@ -54,7 +54,7 @@ The record has one zip file per experiment folder:
 | Zenodo file | Size | Extract into |
 |---|---|---|
 | `Table 3 Datasets.zip` | 2.0 GB | `Table 3 Experiments/` |
-| `Table 7 Datasets.zip` | 153 MB | `Table 7 Experiments/` |
+| `Table 9 Datasets.zip` | 153 MB | `Table 9 Experiments/` |
 | `Subsection V-B Datasets.zip` | 194 MB | `Subsection V-B Experiment/` |
 
 Each notebook reads its traces through **relative paths**, so the `mem_csv_*` trace folders must sit **directly inside the experiment folder of the notebook that uses them**. Then the notebooks run without any path changes.
